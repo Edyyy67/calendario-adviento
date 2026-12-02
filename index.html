@@ -336,7 +336,7 @@ const Dates={
   today(){if(this.override)return this.override;return new Intl.DateTimeFormat('en-CA',{timeZone:CONFIG.tz}).format(new Date())},
   currentDay(){const t=this.today();return t.slice(0,4)===String(CONFIG.year)&&t.slice(5,7)==='12'?Number(t.slice(8,10)):0},
   isToday(n){return this.currentDay()===n},
-  key:(()=>{try{return localStorage.getItem("andrea-key")==="1"}catch(e){return false}})(),unlocked(n){return this.key||this.today()>=CONFIG.year+'-12-'+String(n).padStart(2,'0')}
+  key:(()=>{try{return localStorage.getItem("andrea-key")==="1"}catch(e){return false}})(),unlocked(n){return (this.key&&n!==3)||this.today()>=CONFIG.year+'-12-'+String(n).padStart(2,'0')}
 };
 /* ===== 9. ESTADO ===== */
 const State={data:{opened:{},completed:{},clues:{},visited:{},sound:{on:true,vol:.5,t:0},t:0},
