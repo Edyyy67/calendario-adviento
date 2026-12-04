@@ -91,6 +91,15 @@ h1,h2,h3{font-weight:400;letter-spacing:.02em}
 .gold .paper{border:3px double var(--gold)}
 /* Juegos */
 .gamegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}
+.str-board{max-width:440px;margin:1rem auto 1.2rem;display:grid;gap:clamp(2px,1vw,7px)}
+.str-row{display:flex;justify-content:center;gap:clamp(2px,1vw,7px)}
+.str-cell{display:grid;place-items:center;appearance:none;-webkit-appearance:none;width:clamp(36px,10vw,52px);height:clamp(36px,10vw,52px);padding:0;text-align:center;text-align-last:center;border:3px solid var(--chain);border-radius:50%;background:#fffaf0;color:#2b1a14;font:700 clamp(1rem,4vw,1.35rem) var(--serif);box-shadow:0 2px 6px #0006;cursor:pointer}
+.str-cell:disabled{opacity:1;color:#2b1a14;-webkit-text-fill-color:#2b1a14;font-weight:700}
+.str-cell.conflict{background:#ffd8d2;box-shadow:0 0 0 3px #d44838,0 2px 6px #0006}
+.str-cell.chain-p{--chain:#8a287c}.str-cell.chain-y{--chain:#d1ad20}.str-cell.chain-r{--chain:#c33b35}.str-cell.chain-b{--chain:#3159ae}
+.str-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem .9rem;margin:.5rem auto 1rem;font-size:.88rem}
+.str-legend span{white-space:nowrap}.str-help{text-align:center;line-height:1.55;margin:.6rem auto;max-width:520px}
+.str-actions{text-align:center;margin:1rem 0}.str-actions .btn{margin:.25rem}
 .mc{aspect-ratio:1;perspective:600px;padding:0}
 .mc .f{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;transition:transform .5s;display:grid;place-items:center}
 .mc{position:relative}
@@ -301,16 +310,17 @@ const CONFIG={
   storageKey:'andrea-adviento-2026',keyCode:'6198'
 };
 /* ===== 3. RECURSOS (rutas dentro de assets/; vacío o inexistente = se ignora sin error) ===== */
-const ASSETS={audio:{ambient:'assets/audio/ambient.mp3',door:'assets/audio/door.mp3',open:'assets/audio/open.mp3',letter:'assets/audio/letter.mp3',clue:'assets/audio/clue.mp3',win:'assets/audio/win.mp3',special:'assets/audio/special.mp3',finale:'assets/audio/finale.mp3',day1:'assets/audio/in-the-pool.mp3',day2:'assets/audio/coconut-mall.mp3'}};
+const ASSETS={audio:{ambient:'assets/audio/ambient.mp3',door:'assets/audio/door.mp3',open:'assets/audio/open.mp3',letter:'assets/audio/letter.mp3',clue:'assets/audio/clue.mp3',win:'assets/audio/win.mp3',special:'assets/audio/special.mp3',finale:'assets/audio/finale.mp3',day1:'assets/audio/in-the-pool.mp3',day2:'assets/audio/coconut-mall.mp3',day4:'assets/audio/day4.mp3'}};
 /* ===== 2. CONFIGURACIÓN DE DÍAS (edita aquí el contenido) ===== */
-const TYPE_BY_DAY={1:'letter',3:'tulip',5:'letter',8:'letter',10:'letter',13:'letter',15:'letter',19:'letter',22:'letter',
- 2:'game',4:'game',9:'game',12:'game',16:'game',20:'game',7:'memory',11:'memory',14:'memory',21:'memory',18:'surprise',23:'surprise',24:'surprise',6:'special',17:'special'};
-const GAME_BY_DAY={2:'memory',4:'puzzle',9:'escape',12:'riddles',16:'diff',20:'hidden'}; // puzzle, escape y diferencias: registrar en GAMES (bloque 15)
+const TYPE_BY_DAY={1:'letter',3:'tulip',4:'letter',8:'letter',10:'letter',13:'letter',15:'letter',19:'letter',22:'letter',
+ 2:'game',5:'game',9:'game',12:'game',16:'game',20:'game',7:'memory',11:'memory',14:'memory',21:'memory',18:'surprise',23:'surprise',24:'surprise',6:'special',17:'special'};
+const GAME_BY_DAY={2:'memory',5:'puzzle',9:'escape',12:'riddles',16:'diff',20:'hidden'}; // puzzle, escape y diferencias: registrar en GAMES (bloque 15)
 const CLUES=[ // una por minijuego, en orden de día. Escribe aquí el texto de cada pista.
- {id:'clue-1',day:2,text:'Soy una experiencia, pero requiero de algo físico',image:''},{id:'clue-2',day:4,text:'',image:''},{id:'clue-3',day:9,text:'',image:''},
+ {id:'clue-1',day:2,text:'Soy una experiencia, pero requiero de algo físico',image:''},{id:'clue-2',day:5,text:'Vaya eso ha tenido que tomarte mucho tiempo, aunque no creo que más que el que te va a tomar mi regalo',image:''},{id:'clue-3',day:9,text:'',image:''},
  {id:'clue-4',day:12,text:'',image:''},{id:'clue-5',day:16,text:'',image:''},{id:'clue-6',day:20,text:'',image:''}];
 const CONTENT={ // day -> contenido. paragraphs: texto de cartas; photos: ['assets/images/x.jpg']; items: recuerdos {img,caption,date,text}
  1:{title:'Día 1',paragraphs:["Hoy es 1 de diciembre, el primer día del mes. Desde mi punto de vista, hay algo muy precioso detrás de este simple concepto. Da igual qué tanto haya pasado en el mes anterior, que tanto uno haya reído o sufrido, siempre acabará habiendo un nuevo mes, con nuevos días en los cuales poder cambiar. Y tanto que he cambiado, hace poco más de un año conocí a una persona increíble, curiosa por todo lo que decía, por todo lo que hacía, por todo lo que he sido y lo que quería ser. Alguién que desde el primer momento no se quiso quedar para nada con quien aparentaba ser y empezó a hurgar en mi ser más profundo. Esa persona con un alma tan pura y hermosa era, como ya podrás imaginar, tú. Desde el momento en el que tu ser entró en mi cerebro, jamás ha conseguido salir, y tampoco quiero que lo haga. Gracias a ti he podido ver el mundo desde una perspectiva que jamás podría haberlo hecho, se que suena raro viniendo de mí, pero realmente estuve teniendo unos altibajos muy muy bruscos los últimos años antes de conocerte. Es cierto que esa chispa de positividad ha estado en mi desde siempre, pero de nada servía si no salía a relucir a este mundo tan bonito. Pero… ¿Por qué debería esforzarme en ver y aceptar esta perspectiva? Total nadie siquiera es capaz de apreciarla. Ese era el pensamiento que tenía cada vez que me fijaba en ese lado de mi, hasta que me demostraste que me equivocaba, y mucho. Puede que no todo el mundo quiera verme mejorar, que a mucha gente no le importe mi existencia, pero eso no importa si puedo llegar a hacerlo por las personas que sí que me quieren. Aunque no me creas cariño, gracias a ti empecé a ver el mundo con está filosofía. No sabría como explicarlo, había algo tan increíble en contarte un chiste malo, lo que me ha pasado en un dia que para mi parecía cualquier otro, cosas y conceptos que tengo claro al diez mil millones por ciento que no te interesaban o siquiera entendias y aún así verte más atenta que nadie, más feliz por oírme que incluso yo mismo. Siento que me estoy enrollando demasiado y encima de mí cuando aquí la protagonista quiero que seas tu.","La conclusión a la que quería llegar cariño es que tienes un toque que hace que cada color brille más, una magia que engatusa la atención hacia ti, y no desde el egoísmo ni la necesidad de atención, sino desde la belleza. Estoy muy de acuerdo con Kant cuando dijo que cuando uno aprecia lo bello, se aleja de sí mismo y da toda su atención total hacia aquel ser u objeto. Eso mismo me pasa cuando te veo a los ojos mi vida, denoto una complejidad, pureza y sublimidad que ni siquiera parece de este mundo, pudiendo no serlo quizás, ya que no creo poder encontrar algo más increíble que a ti en este universo mi vida.","Te adoro, Andrea.","(Perdon si sigo sin hacer muy bien las cartas espero mejorar con las que tengo que hacer este adviento)"],photos:[]},
+ 4:{title:'Día 4',paragraphs:["Has pensado alguna vez en lo afortunados que somos de que tu y yo seamos, tu y yo? Suena un poco raro, pero a lo que me refiero es que es hermoso llegar a tener a alguien que ama en la misma sintonía que yo, como 2 voces que suenan angelicalmente bien cuando van a los mismos Hz. Y es que es infinitamente bonito poder llegar a estar contigo siendo el 100% de Edy, no sintiendo que tengo que amarte menos con tal de no saturarte, no teniendo que fingir ser otro por si mi verdadero yo no te gusta. Por que al otro lado de mis palabras y actos, hay una persona que me ama de la misma manera que yo lo hago, que es igual de intensa que yo, que podría tirarse más de una vida entera conmigo y aún así no cansarse, que consigue que pueda ver un futuro entero de lo más divertido con ella.","Y es que, cariño, desde que entraste a mi vida todo empezó a tener un significado más fuerte, cada canción de amor, cada apodo cariñoso con el que te refieres a mi, esas despedidas de “cinco minutos” que al final acaban haciendo que siempre vayamos corriendo a los sitios, esos planes simples pero llenos de felicidad. Tu complementas mi vida en todos los sentidos. Como ya te dije antes tienes un toque muy mágico y especial, pero siento que en mi vida esa magia se ha multiplicado por lim (x → 0) 1/x.","Ya es imposible que cualquier estímulo de mi cerebro no lleve consigo mismo el nombre de Andrea junto al pensamiento, por que, dicho de la manera menos posesiva, eres mi todo cariño, estás en todas partes. Por eso amor pienso cuidarte con todo lo que este cuerpo me permita, pienso ser el calor en el frío, esa confianza en los días con más incertidumbre, esa fuerza en los días que te sientas débil. Pero sobre todo, esa sonrisa a lo largo de toda tu vida.\n\nDéjame ser tu sonrisa a diario por favor, Andrea.\n\nEdy,"],photos:[]},
  6:{title:'6 de diciembre · Nuestra primera cita',paragraphs:[],photos:[]},
  17:{title:'17 de diciembre · Nuestro mesiversario',paragraphs:[],photos:[]},
  7:{title:'Recuerdos I',items:[{img:'',caption:'Añade pie de foto',date:'',text:''},{img:'',caption:'',date:'',text:''}]},
@@ -399,7 +409,7 @@ const Calendar={render(){const g=$('#grid');const labels={locked:'Bloqueado',ope
 function letterHTML(d,cls=''){const c=d.content;const paras=(c.paragraphs&&c.paragraphs.length?c.paragraphs:['La carta de este día todavía no está escrita. Añade su texto en CONTENT, día '+d.number+'.']).map(p=>`<p>${esc(p)}</p>`).join('');
   const ph=(c.photos||[]).map(p=>`<img src="${esc(p)}" alt="" loading="lazy" onerror="this.remove()">`).join('');
   return`<h2>${esc(c.title||'Día '+d.number)}</h2><p class="sub">Toca el sello para abrir el sobre.</p><div class="env"><div class="env-back"></div><div class="env-letter"></div><div class="env-front"></div><div class="env-flap"></div>${sealSVG(d)}</div><div class="paper"><div class="in"><h3>Para ${CONFIG.name}</h3>${paras}${ph}</div></div>`}
-function bindLetter(d,root){const seal=$('.seal',root),env=$('.env',root);seal.onclick=()=>{if(env.classList.contains('open'))return;seal.classList.add('broke');d.number===1?Sound.playDayMusic(1):Sound.play('letter');$('p.sub',root).style.visibility='hidden';
+function bindLetter(d,root){const seal=$('.seal',root),env=$('.env',root);seal.onclick=()=>{if(env.classList.contains('open'))return;seal.classList.add('broke');(d.number===1||d.number===4)?Sound.playDayMusic(d.number):Sound.play('letter');$('p.sub',root).style.visibility='hidden';
   setTimeout(()=>env.classList.add('open'),450);
   setTimeout(()=>{env.classList.add('gone');$('.paper',root).classList.add('on');if(complete(d))toast('Se enciende una estrella en tu cielo.')},2400)}}
 
@@ -410,7 +420,7 @@ function openMemory(d){const items=d.content.items?.length?d.content.items:[{cap
     $('#memtxt').innerHTML=`<strong>${esc(it.date)}</strong><p>${esc(it.text)}</p>`;seen.add(p.dataset.i);if(seen.size===items.length&&complete(d))toast('Recuerdo guardado. Una estrella nueva.')})}
 
 /* ===== 15. MINIJUEGOS ===== */
-const GI={memory:['Memory de Sillie pictures of us','Encuentra las 12 parejas.'],puzzle:['Puzzle','Reconstruye la fotografía.'],escape:['Escape room','Resuelve los acertijos para abrir la puerta.'],riddles:['Adivinanzas','Resuelve las adivinanzas.'],diff:['Encuentra las diferencias','Compara las dos imágenes.'],hidden:['Busca la distinta','Encuentra la figura diferente en cada ronda.']};
+const GI={memory:['Memory de Sillie pictures of us','Encuentra las 12 parejas.'],puzzle:['El árbol de Navidad','Completa las bolas con los números del 1 al 7.'],escape:['Escape room','Resuelve los acertijos para abrir la puerta.'],riddles:['Adivinanzas','Resuelve las adivinanzas.'],diff:['Encuentra las diferencias','Compara las dos imágenes.'],hidden:['Busca la distinta','Encuentra la figura diferente en cada ronda.']};
 const slot=(t,d)=>box=>{box.innerHTML=`<div class="slot"><h3>Aquí irá: ${t}</h3><p>${d}</p><p><small>Registra el juego en GAMES (bloque 15) y llama a win() al terminar.</small></p></div>`};
 const GAMES={
  memory(box,win){const photos=GAMEDATA.memory.photos,matches=[...new Set(photos.map(p=>p.match))];const deck=photos.flatMap(p=>p.match==='tree-pair'?[p]:[p,p]).sort(()=>Math.random()-.5);let first=null,lock=false,found=0;
@@ -425,7 +435,27 @@ const GAMES={
   const show=()=>{const [a,b,n,cols]=R[i],odd=Math.floor(Math.random()*n);
    box.innerHTML=`<p class="sub">Ronda ${i+1} de ${R.length}: toca la figura distinta.</p><div class="odd" style="--c:${cols}">${Array.from({length:n},(_,k)=>`<button class="ob" data-o="${k===odd?1:0}" aria-label="Figura"><svg viewBox="-3 -3 56 56"><use href="#${k===odd?b:a}"/></svg></button>`).join('')}</div>`;
    box.querySelectorAll('.ob').forEach(o=>o.onclick=()=>{if(o.dataset.o==='1'){o.classList.add('found');toast('Esa es.');setTimeout(()=>{if(++i>=R.length)win();else show()},700)}else{o.classList.add('no');setTimeout(()=>o.classList.remove('no'),500)}})};show()},
- puzzle:slot('Puzzle','Reconstruir una fotografía personal.'),
+ puzzle(box,win){
+  const chains=[['p'],['y','p'],['p','y','r'],['p','r','y','b'],['r','p','y','r','b'],['r','p','b','b','y','b'],['r','r','p','b','b','y','y']];
+  const given={'2,0':7,'2,1':5,'2,2':3,'4,0':1,'4,4':6,'5,1':6,'5,4':4,'6,2':5,'6,4':3};
+  const names={p:'morado',y:'amarillo',r:'rojo',b:'azul'}, key=(r,c)=>`${r},${c}`, units=[];
+  for(let r=0;r<7;r++)units.push(chains[r].map((_,c)=>key(r,c)));
+  for(let c=0;c<7;c++)units.push(Array.from({length:7-c},(_,i)=>key(c+i,c)));
+  for(let d=0;d<7;d++)units.push(Array.from({length:7-d},(_,i)=>key(d+i,i)));
+  const byColor={};chains.forEach((row,r)=>row.forEach((color,c)=>(byColor[color]??=[]).push(key(r,c))));
+  units.push(...Object.values(byColor));
+  const node=(r,c)=>{const k=key(r,c),v=given[k];return v?`<span class="str-cell chain-${chains[r][c]}" aria-label="Fila ${r+1}, bola ${c+1}, ${names[chains[r][c]]}, número ${v}">${v}</span>`:`<select class="str-cell chain-${chains[r][c]}" data-cell="${k}" aria-label="Fila ${r+1}, bola ${c+1}, cadena ${names[chains[r][c]]}"><option value="">·</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('')}</select>`};
+  box.innerHTML=`<p class="str-help">Coloca los números del 1 al 7. No repitas ninguno en una fila horizontal, en las diagonales que bajan hacia la izquierda o la derecha, ni dentro de una cadena del mismo color.</p><div class="str-legend"><span>🟣 Morado</span><span>🟡 Amarillo</span><span>🔴 Rojo</span><span>🔵 Azul</span></div><div class="str-board" aria-label="Árbol navideño de siete filas">${chains.map((row,r)=>`<div class="str-row">${row.map((_,c)=>node(r,c)).join('')}</div>`).join('')}</div><p class="sub" id="str-status" aria-live="polite">Las bolas marcadas son pistas. Completa las demás.</p><div class="str-actions"><button class="btn" id="str-reset" type="button">Borrar mis números</button></div>`;
+  const cells=[...box.querySelectorAll('[data-cell]')], status=$('#str-status',box);
+  const val=k=>{const el=box.querySelector(`[data-cell="${k}"]`);if(el)return Number(el.value)||0;return Number(given[k])||0};
+  const check=()=>{const conflicts=new Set();for(const line of units){const seen=new Map();for(const k of line){const n=val(k);if(!n)continue;if(seen.has(n)){conflicts.add(k);conflicts.add(seen.get(n))}else seen.set(n,k)}}
+   cells.forEach(el=>{el.classList.toggle('conflict',conflicts.has(el.dataset.cell));el.setAttribute('aria-invalid',conflicts.has(el.dataset.cell)?'true':'false')});
+   if(conflicts.size){status.textContent='Hay números repetidos en alguna fila, diagonal o cadena de color.';return}
+   if(cells.some(el=>!el.value)){status.textContent='Sin repeticiones por ahora. Completa todas las bolas.';return}
+   status.textContent='¡Todas las filas, diagonales y cadenas son correctas!';win()};
+  cells.forEach(el=>el.addEventListener('change',check));
+  $('#str-reset',box).onclick=()=>{cells.forEach(el=>{el.value='';el.classList.remove('conflict');el.setAttribute('aria-invalid','false')});status.textContent='Las bolas marcadas son pistas. Completa las demás.'};
+ },
  escape:slot('Escape room','Varios acertijos que desbloquean una recompensa.'),
  diff:slot('Encuentra las diferencias','Comparar dos imágenes.')
 };
