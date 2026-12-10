@@ -120,6 +120,10 @@ h1,h2,h3{font-weight:400;letter-spacing:.02em}
 .pola:hover,.pola.sel{transform:rotate(0) scale(1.06)}
 .pola .ph{aspect-ratio:1;background:#e8dcc4 center/cover;display:grid;place-items:center;font-size:.8rem;color:#7a6a50}
 .pola small{display:block;margin-top:.4rem}
+.polas.has-primary .pola{width:min(38vw,185px)}
+.polas.has-primary .pola.primary{width:min(88vw,460px);order:-1}
+.polas.has-primary .pola.primary .ph{aspect-ratio:4/5;background-size:contain;background-repeat:no-repeat;background-color:#f4efe5}
+.mem-caption{text-align:center;color:var(--gold);font-size:1.15rem;margin:1rem auto;flex:0 0 100%}
 /* Regalo */
 .gift{display:block;margin:1rem auto;width:min(70vw,280px);cursor:pointer;overflow:visible}
 .lid{transition:transform 1.6s var(--ease)}
@@ -326,7 +330,7 @@ const CONFIG={
   storageKey:'andrea-adviento-2026',keyCode:'6198'
 };
 /* ===== 3. RECURSOS (rutas dentro de assets/; vacío o inexistente = se ignora sin error) ===== */
-const ASSETS={audio:{ambient:'assets/audio/ambient.mp3',door:'assets/audio/door.mp3',open:'assets/audio/open.mp3',letter:'assets/audio/letter.mp3',clue:'assets/audio/clue.mp3',win:'assets/audio/win.mp3',special:'assets/audio/special.mp3',finale:'assets/audio/finale.mp3',day1:'assets/audio/in-the-pool.mp3',day2:'assets/audio/coconut-mall.mp3',day4:'assets/audio/day4.mp3',day6:'assets/audio/day6.mp3'}};
+const ASSETS={audio:{ambient:'assets/audio/ambient.mp3',door:'assets/audio/door.mp3',open:'assets/audio/open.mp3',letter:'assets/audio/letter.mp3',clue:'assets/audio/clue.mp3',win:'assets/audio/win.mp3',special:'assets/audio/special.mp3',finale:'assets/audio/finale.mp3',day1:'assets/audio/in-the-pool.mp3',day2:'assets/audio/coconut-mall.mp3',day4:'assets/audio/day4.mp3',day6:'assets/audio/day6.mp3',day10:'assets/audio/day10.mp3'}};
 /* ===== 2. CONFIGURACIÓN DE DÍAS (edita aquí el contenido) ===== */
 const TYPE_BY_DAY={1:'letter',3:'tulip',4:'letter',8:'letter',10:'letter',13:'letter',15:'letter',19:'letter',22:'letter',
  2:'game',5:'game',9:'game',12:'game',16:'game',20:'game',7:'memory',11:'memory',14:'memory',21:'memory',18:'surprise',23:'surprise',24:'surprise',6:'special',17:'special'};
@@ -343,9 +347,19 @@ const CONTENT={ // day -> contenido. paragraphs: texto de cartas; photos: ['asse
   'Por más años juntos cariño, hasta que la muerte nos separe.',
   'Edy,'
   ],photos:[]},
+ 10:{title:'Día 10',paragraphs:[
+  'Tim Burton dijo una vez “Para mi, el amor no tiene que ver con la perfección, sino con encontrar alguien cuya rareza combine con la tuya. Alguien que pueda mirar a tu oscuridad y aun así decidir quedarse”. Desde mi punto de vista, este pensamiento refleja con exactitud la forma en la que quiero amarte y lo hago, cariño. Porque desde que tengo consciencia de lo que es el amor, siempre he sentido que lo más importante es encontrar a una persona que te acepte. Es obvio que también es importante que te impulse a mejorar cada día ¿Pero y por qué no poder hacer ambas a la vez? Porque amor, es exactamente esa oscuridad lo que te hace tan real. Es la que demuestra que sientes, vives, sufres, amas, te alegras y que no simplemente sobrevives en este mundo. Es cierto que esta oscuridad nunca llega a desaparecer del todo por mucho que te esfuerces, pero es la forma en cómo la percibimos que nos permite llegar al menos a atenuar la y hacer visibles aquello tan bonito que se oculta en su sombra, que de hecho, considero que se ve mucho mejor con un poquito de oscuridad que si le diesemos toda la luz posible. Por eso mismo quiero ser yo quien te guíe hacia este resultado amor. Por eso mismo jamás vas a verme decir que tus defectos son malos, cariño. Por eso mismo siempre me verás aceptando y besando cada uno de ellos. Porque no hay nada más hermoso que una persona que intenta mejorar aun sabiendo lo difícil que es, a pesar de qué tanto tenga que hacerlo. Me gustaría también remarcar cómo usa la palabra “quedarse”, porque también pienso que no debemos intentar poseer a las personas que nos rodean. Para el resto del mundo nosotros no somos más que personas que caminan por el camino de su vida, pero ese camino jamás podemos ni deberíamos intentar cambiarlo, somos nosotros quien decidimos si quedarse en ese camino o no.',
+  'Cariño, yo quiero recorrer tu camino hasta el final',
+  'Te amo,',
+  'Edy.'
+  ],photos:[]},
  17:{title:'17 de diciembre · Nuestro mesiversario',paragraphs:[],photos:[]},
  7:{title:'Recuerdos I',items:[{img:'',caption:'Añade pie de foto',date:'',text:''},{img:'',caption:'',date:'',text:''}]},
- 11:{title:'Recuerdos II',items:[]},14:{title:'Recuerdos III',items:[]},21:{title:'Recuerdos IV',items:[]},
+ 11:{title:'Día 11',caption:'El primer florecimiento de nuestro amor',items:[
+  {img:'assets/images/day11-bloom/IMG_0320.jpg',caption:'',date:'',text:'',primary:true},
+  {img:'assets/images/day11-bloom/EKZQ4714.jpg',caption:'',date:'',text:''},
+  {img:'assets/images/day11-bloom/MZGI0819.jpg',caption:'',date:'',text:''}
+  ]},14:{title:'Recuerdos III',items:[]},21:{title:'Recuerdos IV',items:[]},
  3:{title:'Día 3',message:'Incluso si el destino no quisiese, nuestro amor es tan fuerte que forzaría toda ley universal para hacer que nos queramos aun mas'},
  18:{title:'Una caja para ti',message:''},23:{title:'Sorpresa',message:''},24:{title:'Nochebuena',message:''}
 };
@@ -430,13 +444,13 @@ const Calendar={render(){const g=$('#grid');const labels={locked:'Bloqueado',ope
 function letterHTML(d,cls=''){const c=d.content;const paras=(c.paragraphs&&c.paragraphs.length?c.paragraphs:['La carta de este día todavía no está escrita. Añade su texto en CONTENT, día '+d.number+'.']).map(p=>`<p>${esc(p)}</p>`).join('');
   const ph=(c.photos||[]).map(p=>`<img src="${esc(p)}" alt="" loading="lazy" onerror="this.remove()">`).join('');
   return`<h2>${esc(c.title||'Día '+d.number)}</h2><p class="sub">Toca el sello para abrir el sobre.</p><div class="env"><div class="env-back"></div><div class="env-letter"></div><div class="env-front"></div><div class="env-flap"></div>${sealSVG(d)}</div><div class="paper"><div class="in"><h3>Para ${CONFIG.name}</h3>${paras}${ph}</div></div>`}
-function bindLetter(d,root){const seal=$('.seal',root),env=$('.env',root);seal.onclick=()=>{if(env.classList.contains('open'))return;seal.classList.add('broke');(d.number===1||d.number===4||d.number===6)?Sound.playDayMusic(d.number):Sound.play('letter');$('p.sub',root).style.visibility='hidden';
+function bindLetter(d,root){const seal=$('.seal',root),env=$('.env',root);seal.onclick=()=>{if(env.classList.contains('open'))return;seal.classList.add('broke');(d.number===1||d.number===4||d.number===6||d.number===10)?Sound.playDayMusic(d.number):Sound.play('letter');$('p.sub',root).style.visibility='hidden';
   setTimeout(()=>env.classList.add('open'),450);
   setTimeout(()=>{env.classList.add('gone');$('.paper',root).classList.add('on');if(complete(d))toast('Se enciende una estrella en tu cielo.')},2400)}}
 
 /* ===== 14. RECUERDOS ===== */
-function openMemory(d){const items=d.content.items?.length?d.content.items:[{caption:'Aquí irá un recuerdo',date:'',text:'',img:''}];
-  const r=Nav.modal(`<h2>${esc(d.content.title)}</h2><p class="sub">Toca cada fotografía.</p><div class="polas">${items.map((it,i)=>`<button class="pola" style="--r:${(i%2?1:-1)*(2+i%3)}deg" data-i="${i}"><div class="ph" ${it.img?`style="background-image:url('${esc(it.img)}')"`:''}>${it.img?'':'Foto pendiente'}</div><small>${esc(it.caption)}</small></button>`).join('')}</div><div id="memtxt" style="margin-top:1.4rem;text-align:center;min-height:3rem"></div>`);
+function openMemory(d){const items=d.content.items?.length?d.content.items:[{caption:'Aquí irá un recuerdo',date:'',text:'',img:''}],hasPrimary=items.some(it=>it.primary);
+  const r=Nav.modal(`<h2>${esc(d.content.title)}</h2><p class="sub">Toca cada fotografía.</p><div class="polas${hasPrimary?' has-primary':''}">${items.map((it,i)=>`<button class="pola${it.primary?' primary':''}" style="--r:${(i%2?1:-1)*(2+i%3)}deg" data-i="${i}"><div class="ph" ${it.img?`style="background-image:url('${esc(it.img)}')"`:''}>${it.img?'':'Foto pendiente'}</div>${it.caption?`<small>${esc(it.caption)}</small>`:''}</button>`).join('')}</div>${d.content.caption?`<p class="mem-caption">${esc(d.content.caption)}</p>`:''}<div id="memtxt" style="margin-top:1.4rem;text-align:center;min-height:3rem"></div>`);
   const seen=new Set();r.querySelectorAll('.pola').forEach(p=>p.onclick=()=>{r.querySelectorAll('.pola').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');const it=items[p.dataset.i];
     $('#memtxt').innerHTML=`<strong>${esc(it.date)}</strong><p>${esc(it.text)}</p>`;seen.add(p.dataset.i);if(seen.size===items.length&&complete(d))toast('Recuerdo guardado. Una estrella nueva.')})}
 
@@ -524,7 +538,9 @@ function puzzle9(box,win){
     sc.scrollTo({left:(p.cx+M)/(W+2*M)*sc.scrollWidth-sc.clientWidth/2,top:(p.cy+M)/(H+2*M)*sc.scrollHeight-sc.clientHeight/2,behavior:'smooth'})};
 }
 function openGame(d){const kind=d.game;const clue=CLUES.find(c=>c.day===d.number);
-  const r=Nav.modal(`<h2>${GI[kind][0]}</h2><p class="sub">${GI[kind][1]} Al terminar conseguirás una pista.</p><div id="gbox"></div><div id="grew"></div>`);if(d.number===2)Sound.playDayMusic(2);
+  const reveal=d.number===9?'<div style="text-align:center;margin:0 0 1rem"><button class="btn" id="revealclue" type="button">Revelar pista</button></div><div id="clueReveal"></div>':'';
+  const r=Nav.modal(`<h2>${GI[kind][0]}</h2><p class="sub">${GI[kind][1]} Al terminar conseguirás una pista.</p>${reveal}<div id="gbox"></div><div id="grew"></div>`);if(d.number===2)Sound.playDayMusic(2);
+  if(d.number===9)$('#revealclue',r).onclick=()=>{if(!clue||!State.data.clues[clue.id]){toast('Completa el puzzle para desbloquear la pista.');return}$('#clueReveal',r).innerHTML=`<div class="reward"><h3>Pista del día 9</h3><p>${esc(clue.text||'Texto de la pista pendiente.')}</p></div>`};
   const win=()=>{complete(d);if(clue&&!State.data.clues[clue.id]){State.data.clues[clue.id]=Date.now();State.save();Sound.play('clue')}
     $('#grew').innerHTML=`<div class="reward"><h3>Pista conseguida</h3><p>Se ha guardado en el archivo de la investigación.</p><button class="btn" id="goarch">Ver archivo</button></div>`;sparks($('#grew'),24);$('#goarch').onclick=()=>{Nav.close();Nav.go('clues')}};
   (GAMES[kind]||((b)=>{b.innerHTML='<p class="sub">Este minijuego se registra en GAMES (bloque 15).</p>'}))($('#gbox'),win)}
@@ -671,9 +687,9 @@ const SHAPES=['<circle cx="50" cy="50" r="42"/>','<rect x="10" y="10" width="80"
 function sealSVG(d){const i=Math.max(0,LETTERDAYS.indexOf(d.number)),sp=d.type==='special',w=sp?['#f0d27a','#8a6a2a']:WAX[i%5],e=sp?'i-star':EMB[i%9],id='w'+d.number;
  return`<button class="seal" aria-label="Romper el sello"><svg viewBox="0 0 100 100"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${w[0]}"/><stop offset="1" stop-color="${w[1]}"/></radialGradient></defs><g fill="url(#${id})" stroke="${w[1]}" stroke-width="3" style="filter:drop-shadow(0 5px 5px #000a)">${SHAPES[(sp?1:i)%3]}</g><circle cx="50" cy="50" r="30" fill="none" stroke="#fff4" stroke-width="2"/><svg x="28" y="28" width="44" height="44" viewBox="0 0 50 50" style="filter:brightness(0) invert(1);opacity:.6"><use href="#${e}"/></svg></svg></button>`}
 const Memories={render(){$('#memgrid').innerHTML=DAYS.filter(d=>['memory','special'].includes(d.type)).map(d=>{const ok=State.data.completed[d.id];
-  const its=d.content.items||(d.content.photos||[]).map(p=>({img:p,caption:d.content.title}));
-  const body=ok?(its.length?its:[{caption:'Recuerdo pendiente'}]).map((it,i)=>`<button class="pola" style="--r:${(i%2?1:-1)*(2+i%3)}deg"><div class="ph" ${it.img?`style="background-image:url('${esc(it.img)}')"`:''}>${it.img?'':'Foto pendiente'}</div><small>${esc(it.caption)}</small><small>${esc(it.date)}</small><span class="txt">${esc(it.text)}</span></button>`).join(''):`<div class="pola"><div class="ph">Por descubrir</div></div>`;
-  return`<h3 style="margin:1.4rem 0 .6rem;color:var(--gold)">${esc(d.content.title)}</h3><div class="polas">${body}</div>`}).join('');
+  const its=d.content.items||(d.content.photos||[]).map(p=>({img:p,caption:d.content.title})),hasPrimary=its.some(it=>it.primary);
+  const body=ok?(its.length?its:[{caption:'Recuerdo pendiente'}]).map((it,i)=>`<button class="pola${it.primary?' primary':''}" style="--r:${(i%2?1:-1)*(2+i%3)}deg"><div class="ph" ${it.img?`style="background-image:url('${esc(it.img)}')"`:''}>${it.img?'':'Foto pendiente'}</div>${it.caption?`<small>${esc(it.caption)}</small>`:''}${it.date?`<small>${esc(it.date)}</small>`:''}<span class="txt">${esc(it.text)}</span></button>`).join(''):`<div class="pola"><div class="ph">Por descubrir</div></div>`;
+  return`<h3 style="margin:1.4rem 0 .6rem;color:var(--gold)">${esc(d.content.title)}</h3><div class="polas${hasPrimary?' has-primary':''}">${body}</div>${d.content.caption?`<p class="mem-caption">${esc(d.content.caption)}</p>`:''}`}).join('');
   $('#memgrid').onclick=e=>{const p=e.target.closest('button.pola');if(p)p.classList.toggle('sel')}}};
 const SIZE=n=>n===25?'fin':[6,17].includes(n)?'big':n%5===0?'w2':n%4===1?'t2':'';
 const Deco={init(){const ids=['i-star','i-bell','i-holly','i-gift','i-candle','i-flake'],R=Math.random;let h='';
